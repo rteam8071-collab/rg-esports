@@ -91,9 +91,9 @@ const rgRoster = [
   { nickname: "CRG | er_belo_", trophies: 94608, eloPeak: 5907, eloRank: "Mitico III", brawler: "Mortis" },
   { nickname: "Tommo_b3st", trophies: 95630, eloPeak: 6007, eloRank: "Leggendario I", brawler: "Nani" },
   { nickname: "LL | Pocho Master", trophies: 95997, eloPeak: 5601, eloRank: "Mitico III", brawler: "Poco" },
-  { nickname: "Magnus Carlsen", trophies: 80302, eloPeak: 10371, eloRank: "Masters III", brawler: "Shelly" },
-  { nickname: "JONNY ❤️‍🩹", trophies: 143171, eloPeak: 8547, eloRank: "Masters I", brawler: "Poco" },
-  { nickname: "Playboi Carti", trophies: 102609, eloPeak: 9282, eloRank: "Masters II", brawler: "Melodie" },
+  { nickname: "Magnus Carlsen", tag: "#J8V9VC9C", trophies: 80302, eloPeak: 10371, eloRank: "Masters III", brawler: "Shelly" },
+  { nickname: "JONNY ❤️‍🩹", tag: "#9RGJ2CUUY", trophies: 143171, eloPeak: 8547, eloRank: "Masters I", brawler: "Poco" },
+  { nickname: "Playboi Carti", tag: "#P09QVGPRC", trophies: 102609, eloPeak: 9282, eloRank: "Masters II", brawler: "Melodie" },
 ];
 
 
