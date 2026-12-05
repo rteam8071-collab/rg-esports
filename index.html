@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RG Esports — Team competitivo di Brawl Stars</title>
+  <meta name="description" content="RG Esports: team competitivo di Brawl Stars con due team, RG Roster e RG Academy. Giocatori, classifiche e community.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/png" href="assets/logo/rg-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="home">
+
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="nav__brand" href="index.html" aria-label="RG Esports — Home">
+        <img src="assets/logo/rg-logo.png" alt="Logo RG" width="40" height="40">
+        <span>RG <b>ESPORTS</b></span>
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Navigazione principale">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="roster.html" data-nav="roster">Roster</a>
+        <a href="academy.html" data-nav="academy">Academy</a>
+        <a href="index.html#community" data-nav="community">Community</a>
+        <a class="nav__cta" href="https://discord.gg/DeKGmZZX8z" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow reveal">Brawl Stars · Team competitivo.</p>
+          <h1 class="hero__title reveal">RG<br><span>ESPORTS</span></h1>
+          <p class="hero__claim reveal">RG ESPORTS.<br>Team competitivo</p>
+          <p class="hero__lead reveal">
+            Due team, RG Esports riunisce <strong data-stat="all-count">—</strong> giocatori
+            tra <strong>RG Roster</strong> e <strong>RG Academy</strong>, con un obiettivo semplice:
+            competere ad alto livello e crescere insieme.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--light" href="https://discord.gg/DeKGmZZX8z" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z"/></svg>
+              Entra nel Discord
+            </a>
+            <a class="btn btn--ghost" href="https://www.tiktok.com/@rg.club1?_r=1&amp;_t=ZN-9BvhpE8DaWk" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7Z"/></svg>
+              Seguici su TikTok
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__logo reveal">
+          <div class="logo-frame">
+            <img src="assets/logo/rg-logo.png" alt="Logo ufficiale RG Esports" width="92" height="92">
+            <span class="logo-frame__corner logo-frame__corner--tl"></span>
+            <span class="logo-frame__corner logo-frame__corner--br"></span>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Roster</dt><dd data-stat="roster-count">—</dd></div>
+            <div><dt>Academy</dt><dd data-stat="academy-count">—</dd></div>
+            <div><dt>Giocatori</dt><dd data-stat="all-count">—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER NICKNAME -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="ticker"></div>
+    </div>
+
+    <!-- CHI SIAMO -->
+    <section class="section about">
+      <div class="container about__inner">
+        <div class="section__head reveal">
+          <p class="eyebrow">01 — Chi siamo</p>
+          <h2 class="section__title">Un team.<br>Due squadre.</h2>
+        </div>
+        <div class="about__body reveal">
+          <p>
+            RG Esports è un team di Brawl Stars nato con lo scopo di unire giocatori e skill. Il team principale,
+            <strong>RG Roster</strong>, raccoglie i giocatori con più esperienza competitiva;
+            <strong>RG Academy</strong> è il gruppo in cui cresciamo e ci alleniamo.
+          </p>
+          <p>
+            Ogni giocatore ha la sua scheda con brawler personale, coppe, Elo Peak e rank
+            competitivo. Le classifiche interne si aggiornano automaticamente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM: ROSTER -->
+    <section class="section team-block" id="roster">
+      <div class="container">
+        <div class="team-block__head reveal">
+          <div>
+            <p class="eyebrow">02 — Team principale</p>
+            <h2 class="section__title">RG Roster</h2>
+          </div>
+          <div class="team-block__meta">
+            <span class="big-number" data-stat="roster-count">—</span>
+            <span class="big-number__label">giocatori</span>
+          </div>
+        </div>
+        <div class="team-block__stats reveal" data-team-stats="roster"></div>
+        <div class="podium reveal" data-podium="roster"></div>
+        <a class="btn btn--light reveal" href="roster.html">Vedi tutto il Roster <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- TEAM: ACADEMY -->
+    <section class="section team-block team-block--alt" id="academy">
+      <div class="container">
+        <div class="team-block__head reveal">
+          <div>
+            <p class="eyebrow">03 — Team di crescita</p>
+            <h2 class="section__title">RG Academy</h2>
+          </div>
+          <div class="team-block__meta">
+            <span class="big-number" data-stat="academy-count">—</span>
+            <span class="big-number__label">giocatori</span>
+          </div>
+        </div>
+        <div class="team-block__stats reveal" data-team-stats="academy"></div>
+        <div class="podium reveal" data-podium="academy"></div>
+        <a class="btn btn--light reveal" href="academy.html">Vedi tutta l'Academy <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="section community" id="community">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">04 — Community</p>
+          <h2 class="section__title">Entra nella<br>community RG.</h2>
+          <p class="section__lead">
+            Allenamenti, scrim, annunci e clip: tutto passa da qui. Unisciti al server Discord
+            per giocare con noi e segui RG su TikTok per non perderti nessun momento.
+          </p>
+        </div>
+        <div class="community__grid">
+          <a class="social-card reveal" href="https://discord.gg/DeKGmZZX8z" target="_blank" rel="noopener">
+            <svg class="social-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.5 14.7c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z"/></svg>
+            <span class="social-card__label">Discord</span>
+            <span class="social-card__title">Server ufficiale RG</span>
+            <span class="social-card__text">Chat, ricerca team, scrim e annunci ufficiali.</span>
+            <span class="social-card__cta">Unisciti al server <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="social-card reveal" href="https://www.tiktok.com/@rg.club1?_r=1&amp;_t=ZN-9BvhpE8DaWk" target="_blank" rel="noopener">
+            <svg class="social-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7Z"/></svg>
+            <span class="social-card__label">TikTok</span>
+            <span class="social-card__title">@rg.club1</span>
+            <span class="social-card__text">Clip, highlight e contenuti dalla community.</span>
+            <span class="social-card__cta">Segui su TikTok <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo/rg-logo.png" alt="Logo RG" width="56" height="56">
+        <div>
+          <strong>RG Esports</strong>
+          <span>Team competitivo.</span>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Navigazione rapida">
+        <span class="footer__heading">Naviga</span>
+        <a href="index.html">Home</a>
+        <a href="roster.html">Roster</a>
+        <a href="academy.html">Academy</a>
+        <a href="index.html#community">Community</a>
+      </nav>
+      <div class="footer__nav">
+        <span class="footer__heading">Social</span>
+        <a href="https://discord.gg/DeKGmZZX8z" target="_blank" rel="noopener">Discord ↗</a>
+        <a href="https://www.tiktok.com/@rg.club1?_r=1&amp;_t=ZN-9BvhpE8DaWk" target="_blank" rel="noopener">TikTok ↗</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© RG Esports 2026. Tutti i diritti riservati. Made by RG | Looking </span>
+      <a href="#top">Torna su ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/players.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

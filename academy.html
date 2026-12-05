@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RG Academy — RG Esports</title>
+  <meta name="description" content="RG Academy: giocatori, statistiche e classifica interna di RG Esports.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/png" href="assets/logo/rg-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="academy" data-team="academy">
+
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="nav__brand" href="index.html" aria-label="RG Esports — Home">
+        <img src="assets/logo/rg-logo.png" alt="Logo RG" width="40" height="40">
+        <span>RG <b>ESPORTS</b></span>
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Navigazione principale">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="roster.html" data-nav="roster">Roster</a>
+        <a href="academy.html" data-nav="academy">Academy</a>
+        <a href="index.html#community" data-nav="community">Community</a>
+        <a class="nav__cta" href="https://discord.gg/DeKGmZZX8z" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container page-hero__inner">
+        <div>
+          <p class="eyebrow reveal">Team di crescita</p>
+          <h1 class="page-hero__title reveal">RG Academy</h1>
+          <p class="section__lead reveal">Il vivaio di RG Esports, con una classifica indipendente dal Roster. Clicca su un giocatore per aprire il profilo completo.</p>
+        </div>
+        <div class="page-hero__count reveal">
+          <span class="big-number" data-stat="academy-count">—</span>
+          <span class="big-number__label">giocatori nel team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="team-block__stats reveal" data-team-stats="academy"></div>
+
+        <!-- STRUMENTI: ricerca + ordinamento -->
+        <div class="toolbar" role="search">
+          <label class="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+            <span class="sr-only">Cerca per nickname</span>
+            <input type="search" id="search" placeholder="Cerca per nickname…" autocomplete="off" spellcheck="false">
+            <button type="button" class="search__clear" id="search-clear" aria-label="Cancella ricerca" hidden>×</button>
+          </label>
+          <label class="select">
+            <span class="select__label">Ordina</span>
+            <select id="sort">
+              <option value="trophies-desc">Coppe · dal maggiore</option>
+              <option value="trophies-asc">Coppe · dal minore</option>
+              <option value="elo-desc">Elo Peak · dal maggiore</option>
+              <option value="elo-asc">Elo Peak · dal minore</option>
+              <option value="name-asc">Nickname · A–Z</option>
+            </select>
+          </label>
+          <p class="toolbar__count" id="result-count" aria-live="polite">—</p>
+        </div>
+
+        <!-- CARD GIOCATORI (generate da js/main.js leggendo js/players.js) -->
+        <div class="player-grid" id="player-grid"></div>
+        <div class="empty" id="empty-state" hidden>
+          <p class="empty__title">Nessun giocatore trovato</p>
+          <p class="empty__text">Nessun nickname corrisponde a “<span id="empty-query"></span>”.</p>
+          <button type="button" class="btn btn--ghost" id="empty-reset">Mostra tutti</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSIFICA INTERNA -->
+    <section class="section leaderboard" id="classifica">
+      <div class="container">
+        <div class="leaderboard__head reveal">
+          <div>
+            <p class="eyebrow">Classifica interna</p>
+            <h2 class="section__title">Classifica RG Academy</h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Criterio classifica">
+            <button type="button" role="tab" class="tab is-active" aria-selected="true" data-board="trophies">Coppe</button>
+            <button type="button" role="tab" class="tab" aria-selected="false" data-board="elo">Elo Peak</button>
+          </div>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="board">
+            <thead>
+              <tr>
+                <th scope="col">Pos.</th>
+                <th scope="col">Giocatore</th>
+                <th scope="col" class="hide-sm">Brawler</th>
+                <th scope="col" class="num">Coppe</th>
+                <th scope="col" class="num">Elo Peak</th>
+                <th scope="col" class="hide-sm">Rank</th>
+              </tr>
+            </thead>
+            <tbody id="board-body"></tbody>
+          </table>
+        </div>
+        <p class="board__note" id="board-note" hidden></p>
+      </div>
+    </section>
+
+    <!-- PROFILO DETTAGLIATO -->
+    <dialog class="profile" id="profile" aria-labelledby="profile-name">
+      <div class="profile__inner" id="profile-content"></div>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo/rg-logo.png" alt="Logo RG" width="56" height="56">
+        <div>
+          <strong>RG Esports</strong>
+          <span>Esports Brawl Stars team.</span>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Navigazione rapida">
+        <span class="footer__heading">Naviga</span>
+        <a href="index.html">Home</a>
+        <a href="roster.html">Roster</a>
+        <a href="academy.html">Academy</a>
+        <a href="index.html#community">Community</a>
+      </nav>
+      <div class="footer__nav">
+        <span class="footer__heading">Social</span>
+        <a href="https://discord.gg/DeKGmZZX8z" target="_blank" rel="noopener">Discord ↗</a>
+        <a href="https://www.tiktok.com/@rg.club1?_r=1&amp;_t=ZN-9BvhpE8DaWk" target="_blank" rel="noopener">TikTok ↗</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© RG Esports 2026. Tutti i diritti riservati.</span>
+      <a href="#top">Torna su ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/players.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
