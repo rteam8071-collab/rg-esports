@@ -1,0 +1,36 @@
+
+name: Test Brawl Stars API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test connessione RG Roster
+        env:
+          API_KEY: ${{ secrets.BRAWL_STARS_API_KEY }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $API_KEY" \
+            "https://bsproxy.royaleapi.dev/v1/clubs/%23829CRVVY9/members?limit=100" \
+            -o roster.json
+
+      - name: Test connessione RG Academy
+        env:
+          API_KEY: ${{ secrets.BRAWL_STARS_API_KEY }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $API_KEY" \
+            "https://bsproxy.royaleapi.dev/v1/clubs/%23UGRQ0L9J/members?limit=100" \
+            -o academy.json
+
+      - name: Verifica risultati
+        run: |
+          python -c "import json; print('RG Roster:', len(json.load(open('roster.json'))['items']), 'membri')"
+          python -c "import json; print('RG Academy:', len(json.load(open('academy.json'))['items']), 'membri')"
