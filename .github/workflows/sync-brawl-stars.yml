@@ -1,0 +1,42 @@
+
+name: RG Esports - Sincronizzazione giocatori
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il progetto
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installa dipendenze
+        run: pip install requests
+
+      - name: Sincronizza i club
+        env:
+          BRAWL_STARS_API_KEY: ${{ secrets.BRAWL_STARS_API_KEY }}
+        run: python scripts/sync_players.py
+
+      - name: Salva i dati su GitHub
+        run: |
+          git config user.name "RG Esports Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/club_members.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiornamento automatico giocatori"
+            git push
+          else
+            echo "Nessun cambiamento nei dati."
+          fi
